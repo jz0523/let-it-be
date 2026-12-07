@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.mjs",
-    "images:readme": "node scripts/readme-images.mjs"
+    "images:readme": "node scripts/readme-images.mjs",
+    "video:promo": "node scripts/promo-video.mjs"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^5.3.0",

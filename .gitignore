@@ -2,3 +2,6 @@ node_modules
 dist
 dev-dist
 *.local
+
+# Rendered promo videos (rebuild with npm run video:promo)
+promo/

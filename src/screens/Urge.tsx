@@ -5,7 +5,7 @@ import { ArrowIcon, SproutIcon } from '../art/Bits';
 import { copy, fmt } from '../lib/content';
 import { useNow } from '../lib/hooks';
 import { askToNotify } from '../lib/notify';
-import { formatClock } from '../lib/time';
+import { formatClock, now } from '../lib/time';
 import { DELAYS, URGE_TYPES, isBusyDay, pendingUrge, urgeCooldownUntil, useStore, useUi } from '../store';
 import { MossLine, RatingSlider, Shell, Stage } from '../ui/parts';
 import type { ActedOn, DelayMinutes, UrgeType } from '../types';
@@ -24,7 +24,8 @@ export function Urge() {
 
   if (logged) return <Logged onBack={() => go('home')} />;
   if (pending) {
-    const left = new Date(pending.endsAt).getTime() - t;
+    // Read the clock now: the ticking value can be up to a second old, which would show 15:01 for a 15-minute wait.
+    const left = new Date(pending.endsAt).getTime() - Math.max(t, now());
     return left > 0 ? <Timer msLeft={left} onBack={() => go('home')} /> : <FollowUp onSaved={() => setLogged(true)} />;
   }
   if (cooldown) {
